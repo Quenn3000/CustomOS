@@ -5,7 +5,11 @@
 
 // https://pdos.csail.mit.edu/6.828/2005/readings/i386/s09_05.htm
 
-
+/*
+Argument : interrupt number, and address to handler
+Side effect : change the handler value for the specific interrupt in the IDT if there is none
+Return : initialization has been executed successfully
+*/
 bool InterruptManager::set_interrupt(int n, uint32_t handler) {
     if (this->idt[n].offset_low || this->idt[n].offset_high || n >= this->nb_interrupt) { // check si un handler avait déjà été renseigné pour la fonction
         return false;
@@ -19,6 +23,11 @@ bool InterruptManager::set_interrupt(int n, uint32_t handler) {
     return true;
 }
 
+/*
+Argument : interrupt number
+Side effect : reset the handler value for the specific interrupt in the IDT
+Return : re-initialization has been executed successfully
+*/
 bool InterruptManager::reset_interrupt(int n) {
     if (n >= this->nb_interrupt)
         return false;
@@ -32,7 +41,10 @@ bool InterruptManager::reset_interrupt(int n) {
     return true;
 }
 
-// set all parameters to call correctly load_idt
+//
+/*
+Side effect : set all parameters to call correctly load_idt
+*/
 inline void InterruptManager::idt_install() {
     this->idt_ptr.limit = (sizeof(IDTEntry) * IDT_SIZE) - 1;
     this->idt_ptr.base = (uint32_t)&idt;
@@ -40,7 +52,9 @@ inline void InterruptManager::idt_install() {
     load_idt(&this->idt_ptr);
 }
 
-// global function for initializing IDT
+/*
+Side effect : global function for initializing IDT
+*/
 void InterruptManager::init() {
     asm volatile ("cli");
 
@@ -53,7 +67,9 @@ void InterruptManager::init() {
     asm volatile ("sti");
 }
 
-// PIC remapping and masking
+/*
+Side effect : remap PIC and mask unwanted interrupts
+*/
 inline void InterruptManager::init_pic() {
     Port8Bit master_command_port(PIC_MASTER_COMMAND_PORT);
     Port8Bit slave_command_port(PIC_SLAVE_COMMAND_PORT);

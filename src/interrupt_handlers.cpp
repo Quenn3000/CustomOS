@@ -4,8 +4,8 @@
 #include <types.hpp>
 #include <utils.hpp>
 
+// default handler
 extern "C" __attribute__((interrupt)) void default_handler(uint64_t* entry) {
-    // whatever you want
     Port8Bit master_port(PIC_MASTER_COMMAND_PORT);
-    master_port.write(0x20);
+    master_port.write(0x20); // reti
 }

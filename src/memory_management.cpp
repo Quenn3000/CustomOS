@@ -48,7 +48,10 @@ MemoryManager::MemoryManager() : memory_map_counter(*(uint16_t*)MEMORY_MAP_ENTRI
 
 }
 
-
+/*
+Argument : block index
+Return value : address of the i-th block
+*/
 MemoryMapEntry* MemoryManager::get_block(int i) {
 	if (0 <= i && i < this->memory_map_counter) {
 		return &this->memory_map[i];
@@ -56,12 +59,18 @@ MemoryMapEntry* MemoryManager::get_block(int i) {
 	return NULL;
 }
 
+/*
+Return value : number of memory block got during the bootloading
+*/
 int16_t MemoryManager::get_block_number() {
 	int16_t* counter_address = (int16_t*)MEMORY_MAP_ENTRIES_COUNTER_ADDRESS;
 	return *(int16_t*)(counter_address);
 }
 
-
+/*
+Side effect : find and reserve one memory block
+Return value : the address of the reserved block
+*/
 void* MemoryManager::malloc() { // return 4Ko free address
 	int index;
 	for (index=0; index < bitmap_size && bitmap[index] == 0xFF; index+=1);

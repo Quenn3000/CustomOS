@@ -59,6 +59,7 @@ class Process {
 	private:
 		uint32_t stack_size;          // en octet
 		uint32_t esp;                 // ESP sauvegardé
+        // !! DOIT ABSOLUMENT SE TROUVER A LA FIN DE LA STRUCTURE MEMOIRE
 		uint8_t stack[4096];          // Pile Kernel du processus
 
 };
@@ -75,7 +76,7 @@ class ProcessusManager {
 
         static ProcessusManager& Instance();
     
-        uint32_t AddProcess(func_process p); // return pid
+        uint32_t AddProcess(func_process p, int64_t stack_min_size=4096); // return pid
         void Schedule();
     
     protected:

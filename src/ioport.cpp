@@ -5,7 +5,10 @@
 
 /* --- GESTION MANUELLE --- */
 
-
+/*
+Argument : port number, value
+Side Effect : send the value in the port
+*/
 void outb(unsigned short port, unsigned char val) {
     asm volatile (
         "outb %0, %1"
@@ -15,7 +18,11 @@ void outb(unsigned short port, unsigned char val) {
 }
 
 
-// get the value from an input port
+/*
+Argument : port number
+Side Effect : read the value in the port
+Return value : return the value read
+*/
 unsigned char inb(unsigned short port) {
     unsigned char ret;
     asm volatile (

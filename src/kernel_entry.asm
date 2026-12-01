@@ -7,6 +7,8 @@ death:
     jmp death
 
 ; void load_idt(void* idt_ptr);
+; Argument : IDT address
+; Side effect : load the IDT address in the processor
 global load_idt
 load_idt:
     push ebx

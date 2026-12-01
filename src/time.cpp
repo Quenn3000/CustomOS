@@ -25,7 +25,10 @@ bool TimeManager::set_processManager(ProcessusManager* p) {
 	return true;
 }
 
-
+/*
+Argument : frequency
+Side effect : set the PIT mod into square waves corresponding to the wanted frequency
+*/
 void TimeManager::init_timer(uint32_t frequency) {
     uint32_t divisor = PIT_FREQUENCY / frequency;
 

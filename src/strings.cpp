@@ -4,15 +4,25 @@
 #include <utils.hpp>
 
 
-// get the size of a string (before '\0')
-int strlen(const char* s) {
+/*
+Argument : string
+Return value : the size of the string (before '\0')
+*/
+int32_t strlen(const char* s) {
 	int i;
 	for (i=0; s[i] != '\0'; i++);
 	return i;
 }
 
-// convert string, from base 2 to 16... NO, 36 !! LOL
-int atoi(char* s, int base) {
+
+/*
+Argument : string, base (2<=base<=36) :)) (yes the utilité est minime yes)
+Return value : the converted value of s into integer, according to the base
+	-> if failled, return 0
+*/
+int32_t atoi(char* s, int base) {
+	if (base <= 2 || base >= 36)
+		return 0;
 
 	int res = 0;
 	int nb_digit = strlen(s);
@@ -39,8 +49,13 @@ int atoi(char* s, int base) {
 	return res;
 }
 
-// convert an int into a string in the buffer, in the base you want (return the number of digits, 0 if failed)
-int itoa(int value, int buffer_size, char* buffer, int base) {
+/*
+Argument : signed value, buffer's size, buffer's address, base
+Side effect : calculate the string equivalent of the value converted into the wanted base
+Return value : the number of digits
+	-> return 0 if it fails
+*/
+int32_t itoa(int value, int buffer_size, char* buffer, int base) {
 	int nb_digit = 0;
 
 	if (base < 2 || base > 32) {
@@ -99,8 +114,13 @@ int itoa(int value, int buffer_size, char* buffer, int base) {
 }
 
 
-// convert an unsigned int into a string in the buffer, in the base you want (return the number of digits, 0 if failed)
-int uitoa(unsigned int value, int buffer_size, char* buffer, int base) {
+/*
+Argument : unsigned value, buffer's size, buffer's address, base
+Side effect : calculate the string equivalent of the value converted into the wanted base
+Return value : the number of digits
+	-> return 0 if it fails
+*/
+int32_t uitoa(unsigned int value, int buffer_size, char* buffer, int base) {
 	if (base < 2 || base > 32) {
         return 0;
     }
@@ -146,7 +166,13 @@ int uitoa(unsigned int value, int buffer_size, char* buffer, int base) {
 }
 
 
-// compare two strings (basic comparison, only if it is equals)
+/*
+Argument : two strings
+Return value : string compared
+	-> str1 < str2 : -1
+	-> str1 > str2 : +1
+	-> str1 = str2 :  0
+*/
 int strcmp(const char s1[], const char s2[]) {
 
 	while (*s1 != '\0' || *s2 != '\0')
@@ -165,7 +191,11 @@ int strcmp(const char s1[], const char s2[]) {
 }
 
 
-// store into all args the values of text recovered from format
+/*
+Argument : format, text's address, argument number, list of argument address
+Side effect : store into all arguments the values of text recovered from format
+Return value : correct execution
+*/
 bool in_format_factor(char* format, char* text, int nb_args, void * arg, ...) { // arg is basically the start of an array of void*
 	
 	int format_length = strlen(format); // size of the format string
@@ -235,14 +265,18 @@ bool in_format_factor(char* format, char* text, int nb_args, void * arg, ...) { 
 }
 
 
-/* return value :
-1	: no error
--1	: not enought variables informed
--2	: buffer filled when treating a number
--3	: not a good format after '%'
--4	: buffer filled without '\0' at the end
+/*
+Argument : format, text's address, argument number, list of argument address
+Side effect : compute result from format and arguments into the buffer
+Return value :
+	-> +1	: no error
+	-> -1	: not enought variables informed
+	-> -2	: buffer filled when treating a number
+	-> -3	: not a good format after '%'
+	-> -4	: buffer filled without '\0' at the end
 
-On parcours le format, et au fur et à mesure que l'on rencontre du text classique ou des formats on rajoute dans le buffer
+Explications :
+	On parcours le format, et au fur et à mesure que l'on rencontre du text classique ou des formats on rajoute dans le buffer
 */
 int out_format_factor(const char* format, char* buffer, int buffer_size, int nb_args, void** args) {
 	int buffer_index = 0;

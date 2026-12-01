@@ -34,7 +34,10 @@ KeyboardDriver::KeyboardDriver(InterruptManager* itrManager) {
 
 }
 
-// get a character from the keyboard
+/*
+Side effect : read and reset the current keyboard bufer
+Return value : return the read character
+*/
 char KeyboardDriver::getch() {
     if (this->KEYBOARD_BUFFER != 0) {
 		char c = this->KEYBOARD_BUFFER;
@@ -46,6 +49,11 @@ char KeyboardDriver::getch() {
 }
 
 // get all keys from the keyboard into the buffer, until an '\n' occur
+/*
+Argument : buffer's address, buffer's size, graphic mode
+Side effect : get all keys from the keyboard into the buffer, until an '\n' occur. If graphic mode is true, print all typed characters to the screen
+Return value : correct execution
+*/
 bool KeyboardDriver::scan_keyboard(char* buff, int buff_size, bool graphic) {
 	
 	int index=-1;

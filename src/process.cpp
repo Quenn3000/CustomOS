@@ -122,9 +122,14 @@ Argument : new Process' function
 Side effect : create a new Process with the given function into the Processus Manager
 Return value : PID of the Process created
 */
-uint32_t ProcessusManager::AddProcess(func_process f_p) {
+uint32_t ProcessusManager::AddProcess(func_process f_p, int64_t stack_min_size) {
 
 	ProcessNode* process_node_addr = (ProcessNode*) this->memory_manager.malloc();
+	stack_min_size -= 4096;
+	while (stack_min_size > 0) {
+		void* block = this->memory_manager.malloc();
+		stack_min_size -= MEMORY_PROCESS_BLOCK_SIZE;
+	}
 
 	if (process_table == NULL) {
 		process_node_addr->prev = process_node_addr;
